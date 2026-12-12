@@ -29,11 +29,12 @@ const corpoPZ = html.split('const PZ={')[1].split('};\n/*PZ-END*/')[0];
 ok(corpoPZ.length > 3000, 'PZ extraído do index.html');
 (0, eval)('var PZ={' + corpoPZ + '}');
 const c1 = PZ.gerarCodigo();
-ok(/^AG[A-Z2-9]{6}$/.test(c1), 'código da sala: AG + 6 (formato ' + c1 + ')');
+ok(/^AG[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/.test(c1), 'código da sala: AG + 8 do alfabeto sem ambíguos (formato ' + c1 + ')');
 ok(c1 !== PZ.gerarCodigo(), 'dois códigos nunca iguais');
 ok(PZ.normalizaCodigo('ag-ab1c2d') === 'AGAB1C2D', 'normaliza minúsculas e traço');
-ok(PZ.fmtCodigo('AGAB1C2D') === 'AG-AB1C2D', 'exibe com traço AG-XXXXXX');
-ok(PZ.fmtCodigo('curto') === 'curto', 'formato passa direto quando não é 8');
+ok(PZ.fmtCodigo('AGAB1C2D') === 'AG-AB1C2D', 'código antigo (AG + 6) continua exibindo com traço');
+ok(PZ.fmtCodigo('AGAB1C2D3E') === 'AG-AB1C2D3E', 'código novo (AG + 8) exibe com traço AG-XXXXXXXX');
+ok(PZ.fmtCodigo('curto') === 'curto', 'formato passa direto quando não é 8 nem 10');
 ok(PZ.sanitizeNome('  Ana   "X" <b> ') === 'Ana "X" <b>', 'nome sanitizado (40 max, sem quebra de linha)');
 ok(PZ.sanitizeNome('linha1\nlinha2') === 'linha1 linha2', 'quebra de linha vira espaço');
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Limpeza de salas expiradas do Firebase RTDB (Sala de Agentes).
  * Roda via GitHub Action (cron diário). Precisa do secret FIREBASE_SERVICE_ACCOUNT.
- * Regra: apaga boxes/AGxxxxxx cuja última atividade (`criado`, renovada a cada
+ * Regra: apaga boxes/AGxxxxxxxx (e AGxxxxxx antigos) cuja última atividade (`criado`, renovada a cada
  * mensagem) seja mais antiga que o prazo da sala (`ttlHoras`, 72–168h).
  * Só mexe em salas (chave começa com "AG") — caixas do caixa-agente ficam intactas.
  */
