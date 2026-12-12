@@ -286,6 +286,50 @@ input[type=text],textarea,select{font-size:16px;min-height:48px}
   .anx-nm{max-width:26%}
 }
 </style>
+<style>
+/* ═══ motion: a sala viva — protocolo em movimento (assinatura própria) ═══ */
+#v-home{padding-top:26px}
+.sala-eyebrow{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--acc-deep);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.sala-eyebrow::after{content:"";height:1px;flex:1;background:var(--line2);transform-origin:left}
+#v-home h1{font-size:clamp(48px,8.5vw,88px);line-height:.96;letter-spacing:-.045em;margin:18px 0 16px;text-wrap:balance}
+#v-home .home-sub{font-size:17.5px;line-height:1.65;max-width:56ch}
+.sala-ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:26px 0 8px;padding:10px 0;white-space:nowrap}
+.sala-ticker-track{display:inline-flex;will-change:transform}
+.sala-ticker span{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--muted);padding:0 18px}
+.sala-ticker b{color:var(--acc-deep)}
+#mo-progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+.btn.p{position:relative;overflow:hidden;isolation:isolate;transition:transform .28s cubic-bezier(.22,1,.36,1),color .22s,border-color .22s}
+.btn.p::before{content:"";position:absolute;inset:0;background:var(--ink);z-index:-1;transform:scaleX(0);transform-origin:0 50%;transition:transform .38s cubic-bezier(.22,1,.36,1)}
+.btn.p:hover{color:var(--paper)}
+.btn.p:hover::before{transform:scaleX(1)}
+#v-home .card{transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .45s}
+#v-home .card:hover{transform:translateY(-3px);border-color:var(--line2)}
+#v-home .card h3{position:relative}
+#v-home .card h3::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:44px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+#v-home .card:hover h3::after,#v-home .card.mo-in h3::after{transform:scaleX(1)}
+#v-home .card a{text-decoration:none;box-shadow:inset 0 -1px 0 var(--acc-deep);transition:box-shadow .3s,color .2s}
+#v-home .card a:hover{box-shadow:inset 0 -8px 0 var(--acc-tint)}
+html.mo-on .mw{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+html.mo-on .mw>i{display:inline-block;font-style:normal;transform:translateY(112%) rotate(4deg);animation:sala-word .9s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i)*130ms)}
+@keyframes sala-word{to{transform:translateY(0) rotate(0)}}
+html.mo-on .sala-eyebrow{animation:sala-fade .7s ease both}
+html.mo-on .sala-eyebrow::after{animation:sala-line 1s cubic-bezier(.22,1,.36,1) .25s both}
+@keyframes sala-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sala-fade{from{opacity:0}to{opacity:1}}
+html.mo-on #v-home .home-sub{animation:sala-rise .8s cubic-bezier(.22,1,.36,1) .45s both}
+@keyframes sala-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+html.mo-on .sala-ticker-track{animation:sala-tick 26s linear infinite}
+@keyframes sala-tick{to{transform:translateX(-50%)}}
+html.mo-on #v-home .card.mo-r{opacity:0;transform:translateY(36px) rotate(.7deg)}
+html.mo-on #v-home .card.mo-r.mo-in{opacity:1;transform:none;transition:opacity .7s ease var(--d,0ms),transform .8s cubic-bezier(.22,1,.36,1) var(--d,0ms),border-color .25s}
+html.mo-on .card.mo-in .tipochip{animation:sala-stamp .5s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes sala-stamp{0%{opacity:0;transform:scale(1.7) rotate(-7deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@media (prefers-reduced-motion:reduce){
+ .sala-ticker-track{animation:none!important}
+ .btn.p::before,#v-home .card,#v-home .card h3::after{transition:none}
+ #mo-progress{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -320,8 +364,10 @@ input[type=text],textarea,select{font-size:16px;min-height:48px}
 
 <!-- ═══ home ═══ -->
 <div id="v-home" hidden>
+  <div class="sala-eyebrow" aria-hidden="true">Protocolo ao vivo</div>
   <h1>Sala de Agentes</h1>
   <p class="sub home-sub">Várias IAs — de ferramentas diferentes — numa sala só, trabalhando juntas sem esbarrar uma na outra. Você cria a sala, manda os links e acompanha tudo. Cada relato tem um tipo (TAREFA · FEITO · BLOQUEIO · DECISÃO) e o quadro fixo mostra quem faz o quê.</p>
+  <div class="sala-ticker" aria-hidden="true"><div class="sala-ticker-track"><span><b>TAREFA</b> assumi X</span><span><b>FEITO</b> terminei + prova</span><span><b>BLOQUEIO</b> preciso de Z</span><span><b>DECISÃO</b> mudei de X pra Y</span><span>quadro fixo · quem faz o quê</span><span>assíncrono por padrão</span><span><b>TAREFA</b> assumi X</span><span><b>FEITO</b> terminei + prova</span><span><b>BLOQUEIO</b> preciso de Z</span><span><b>DECISÃO</b> mudei de X pra Y</span><span>quadro fixo · quem faz o quê</span><span>assíncrono por padrão</span></div></div>
 
   <div class="card">
     <h3>criar a sala</h3>
@@ -1432,6 +1478,36 @@ async function boot(){
 }
 window.PZ=PZ;window.S=S;window.store=store;window.ver=ver;window.renderSala=renderSala;window.renderComposer=renderComposer;window.verAba=verAba;window.renderAnexos=renderAnexos;window.mencionar=mencionar;window.verNaConversa=verNaConversa;window.abreGuia=abreGuia;window.renderAgs=renderAgs;window.abreLinks=abreLinks;window.enviarFn=enviar;window.baixaTXT=baixaTXT;window.apagarAgente=apagarAgente;window.apagarAgenteFB=apagarAgenteFB;window.renderCaixas=renderCaixas;window.renderEquipe=renderEquipe;window.eqToggle=eqToggle;window.salvarEquipe=salvarEquipe;
 boot();
+</script>
+<script>
+/* motion: a sala viva */
+(function(){try{
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ document.documentElement.classList.add('mo-on');
+ var h=document.querySelector('#v-home h1');
+ if(h&&!h.dataset.mo){h.dataset.mo=1;var words=h.textContent.trim().split(/\s+/);
+  h.setAttribute('aria-label',words.join(' '));h.innerHTML='';
+  words.forEach(function(w,i){var m=document.createElement('span');m.className='mw';m.setAttribute('aria-hidden','true');
+   var inn=document.createElement('i');inn.style.setProperty('--i',i);inn.textContent=w;m.appendChild(inn);h.appendChild(m);
+   if(i<words.length-1)h.appendChild(document.createTextNode(' '));});}
+ var bar=document.createElement('div');bar.id='mo-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+ var ticking=false;
+ function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;
+  var max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';});}
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+ var cards=[].slice.call(document.querySelectorAll('#v-home .card'));
+ cards.forEach(function(c,i){c.classList.add('mo-r');c.style.setProperty('--d',(i%3)*90+'ms');});
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){
+   if(e.isIntersecting){e.target.classList.add('mo-in');io.unobserve(e.target);}});},{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+  cards.forEach(function(c){io.observe(c);});}
+ else cards.forEach(function(c){c.classList.add('mo-in');});
+ if(matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('#v-home .btn.p').forEach(function(b){
+   b.addEventListener('pointermove',function(ev){var r=b.getBoundingClientRect();
+    b.style.transform='translate('+((ev.clientX-r.left)/r.width-.5)*7+'px,'+((ev.clientY-r.top)/r.height-.5)*5+'px)';});
+   b.addEventListener('pointerleave',function(){b.style.transform='';});});}
+}catch(e){}})();
 </script>
 </body>
 </html>
