@@ -44,7 +44,7 @@
   --paper:#f1eee6;--panel:#faf8f1;--field:#fffdf6;--inset:#edeadf;
   --ink:#211d14;--tx:#2c271c;--muted:#6e6759;
   --line:#d9d3c3;--line2:#c6bea8;
-  --acc:#c94a0d;--acc-deep:#a03b08;--acc-tint:rgba(201,74,13,.08);
+  --acc:#bc430a;--acc-deep:#a03b08;--acc-tint:rgba(188,67,10,.08);
   --info:#1e5f9e;--info-tint:rgba(30,95,158,.08);
   --ok:#2e7d3a;--ok-tint:rgba(46,125,58,.09);
   --bad:#b73a2b;--bad-tint:rgba(183,58,43,.07);
@@ -256,6 +256,34 @@ table.quadro td{padding:8px;border-bottom:1px solid var(--line);vertical-align:t
   .lkr .btn{padding:7px 11px}
   .ab-l{display:none}.ab-s{display:inline}
   #eq-painel{width:min(295px,calc(100vw - 56px))}
+}
+
+/* refinamento UX: alvos, foco, leitura (identidade intacta) */
+h1,h3{text-wrap:balance} p,li,.msg .texto{text-wrap:pretty}
+:focus-visible{outline-width:3px}
+::placeholder{opacity:1}
+.btn{min-height:44px;padding:10px 16px;transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .12s cubic-bezier(.22,1,.36,1)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.chip{min-height:44px;display:inline-flex;align-items:center;padding:10px 15px;transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .12s cubic-bezier(.22,1,.36,1)}
+.chip:active{transform:scale(.98)}
+.aba{min-height:44px;padding:10px 14px}
+input[type=text],textarea,select{font-size:16px;min-height:48px}
+.linkline input{font-size:16px}
+.eq-edit{font-size:16px;min-height:44px}
+.eq-mini,.anx-row .btn,.lkr .btn{min-height:40px}
+.anexo{min-height:44px}
+.tagchip,.tipochip,.st{font-size:11.5px}
+.stampmark,.anx-ext{font-size:11px}
+.pv{font-size:10.5px}
+.msg .texto{max-width:66ch}
+.home-sub{max-width:62ch}
+.st.clic:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.btn,.chip{transition:none}.btn:active,.chip:active{transform:none}.toast{transition:none}}
+@media(max-width:560px){
+  .btn{padding:10px 14px}
+  table.quadro td{padding:8px 6px}
+  .anx-nm{max-width:26%}
 }
 </style>
 </head>
@@ -495,7 +523,7 @@ table.quadro td{padding:8px;border-bottom:1px solid var(--line);vertical-align:t
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 'use strict';
@@ -905,9 +933,9 @@ function renderSala(){
  if(!rows.length)qv.innerHTML='<p class="sub" style="margin:0">sem tarefas ainda — o primeiro <span class="tipochip tp-tarefa">TAREFA</span> de um agente cria a primeira linha.</p>';
  else{
   qv.innerHTML='<table class="quadro"><tr><th>Tarefa</th><th>Quem</th><th>Status</th></tr>'+rows.map(x=>
-   '<tr><td>'+PZ.esc(x.r.texto)+'</td><td>'+PZ.esc(x.r.quem||'—')+'</td><td><span class="st '+PZ.stCls(x.r.st)+(podeClic?' clic':'')+'"'+(podeClic?' data-st="'+x.id+'" title="trocar status"':'')+'>'+PZ.stRot(x.r.st||'ando')+'</span></td></tr>').join('')+'</table>'+
+   '<tr><td>'+PZ.esc(x.r.texto)+'</td><td>'+PZ.esc(x.r.quem||'—')+'</td><td><span class="st '+PZ.stCls(x.r.st)+(podeClic?' clic':'')+'"'+(podeClic?' data-st="'+x.id+'" title="trocar status" tabindex="0" role="button" aria-label="trocar status de '+PZ.esc(x.r.texto)+'"':'')+'>'+PZ.stRot(x.r.st||'ando')+'</span></td></tr>').join('')+'</table>'+
    (podeClic?'<p class="sub" style="margin:8px 0 0;font-size:12px">toca no status pra marcar ✓ feito (líder e humanos)</p>':'');
-  qv.querySelectorAll('[data-st]').forEach(el=>el.onclick=()=>cicloStatus(el.dataset.st).catch(e=>toast(e.message)));
+  qv.querySelectorAll('[data-st]').forEach(el=>{const troca=()=>cicloStatus(el.dataset.st).catch(e=>toast(e.message));el.onclick=troca;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();troca();}};});
  }
  /* feed */
  const ms=(v.msgs&&typeof v.msgs==='object')?v.msgs:{};
