@@ -313,12 +313,11 @@ html.mo-on .mw{display:inline-block;overflow:hidden;vertical-align:bottom;paddin
 html.mo-on .mw>i{display:inline-block;font-style:normal;transform:translateY(112%) rotate(4deg);animation:sala-word .9s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i)*130ms)}
 @keyframes sala-word{to{transform:translateY(0) rotate(0)}}
 html.mo-on .sala-eyebrow{animation:sala-fade .7s ease both}
-html.mo-on .sala-eyebrow::after{animation:sala-line 1s cubic-bezier(.22,1,.36,1) .25s both}
 @keyframes sala-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes sala-fade{from{opacity:0}to{opacity:1}}
 html.mo-on #v-home .home-sub{animation:sala-rise .8s cubic-bezier(.22,1,.36,1) .45s both}
 @keyframes sala-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-html.mo-on .sala-ticker-track{animation:sala-tick 26s linear infinite}
+.sala-ticker-track{animation:sala-tick 26s linear infinite}
 @keyframes sala-tick{to{transform:translateX(-50%)}}
 html.mo-on #v-home .card.mo-r{opacity:0;transform:translateY(36px) rotate(.7deg)}
 html.mo-on #v-home .card.mo-r.mo-in{opacity:1;transform:none;transition:opacity .7s ease var(--d,0ms),transform .8s cubic-bezier(.22,1,.36,1) var(--d,0ms),border-color .25s}
@@ -331,9 +330,6 @@ html.mo-on .card.mo-in .tipochip{animation:sala-stamp .5s cubic-bezier(.34,1.56,
 }
 /* ===== mobile motion fix ===== */
 svg.ic{flex:none;aspect-ratio:1}
-html:not(.mo-play) .mw>i,html:not(.mo-play) .sala-eyebrow,html:not(.mo-play) .sala-eyebrow::after,
-html:not(.mo-play) #v-home .home-sub,html:not(.mo-play) .sala-ticker-track,
-html:not(.mo-play) .wrap>*{animation-play-state:paused}
 html.mo-on .mw{padding-bottom:.18em;margin-bottom:-.18em}
 .btn.p:active{color:var(--paper)}
 .btn.p:active::before{transform:scaleX(1)}
@@ -361,15 +357,24 @@ html.mo-on .mw{padding-bottom:.18em;margin-bottom:-.18em}
   animation:sala-vivo 1.8s ease-out infinite}
 @keyframes sala-vivo{0%{box-shadow:0 0 0 0 rgba(234,88,12,.55);transform:scale(1)}
   55%{transform:scale(1.25)}100%{box-shadow:0 0 0 16px rgba(234,88,12,0);transform:scale(1)}}
-html.mo-on .sala-eyebrow::after{height:2px;background:var(--acc);transform-origin:left;
+.sala-eyebrow::after{height:2px;background:var(--acc);transform-origin:left;
   animation:sala-varre 2.6s ease-in-out infinite alternate}
 @keyframes sala-varre{from{opacity:.25;transform:scaleX(.88)}to{opacity:1;transform:scaleX(1)}}
-html.mo-on .sala-ticker-track{animation-duration:17s}
-@media(max-width:560px){html.mo-on .sala-ticker-track{animation-duration:11s}}
+.sala-ticker-track{animation-duration:17s}
+@media(max-width:560px){.sala-ticker-track{animation-duration:11s}}
 @media (prefers-reduced-motion:reduce){
   .sala-eyebrow::before,.sala-eyebrow::after{animation:none!important}
 }
 @keyframes mo-fade{from{opacity:0}to{opacity:1}}
+/* ===== causa raiz (2026-12-12): nenhum loop depende de classe JS =====
+   O gate que pausava animações até o JS adicionar uma classe (rAF/timer)
+   foi removido: no webview do celular o timer/rAF pode nunca disparar e
+   a primeira tela congelava. Loops rodam só com CSS; entrance usa os
+   animation-delay que já existiam. prefers-reduced-motion continua
+   desligando os loops nas regras acima. */
+@media (prefers-reduced-motion: no-preference){
+.sala-ticker-track,.sala-eyebrow::before,.sala-eyebrow::after{animation-play-state:running}
+}
 </style>
 </head>
 <body>
@@ -1525,8 +1530,6 @@ boot();
 (function(){try{
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  document.documentElement.classList.add('mo-on');
- requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(function(){document.documentElement.classList.add('mo-play')},140);});});
- setTimeout(function(){document.documentElement.classList.add('mo-play')},3000);
  var h=document.querySelector('#v-home h1');
  if(h&&!h.dataset.mo){h.dataset.mo=1;var words=h.textContent.trim().split(/\s+/);
   h.setAttribute('aria-label',words.join(' '));h.innerHTML='';
